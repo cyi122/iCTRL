@@ -1,0 +1,25 @@
+name: Build iCTRL IPAs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build IPAs
+        run: UNSIGNED=1 make ipa
+
+      - name: Upload IPAs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ictrl-ipas
+          path: |
+            release/iCTRL.ipa
+            release/iCTRLUITests-Runner.ipa
